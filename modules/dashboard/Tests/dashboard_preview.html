@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>AI Studio Dashboard</title>
+            <style>.ai-studio-dashboard-container {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    margin: 0;
+    color: #222;
+    background: #f3f5f8;
+}
+.dashboard-shell {
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 18px 32px;
+}
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+.dashboard-header p {
+    margin: 6px 0 0;
+    color: #5a6772;
+}
+.dashboard-header-meta {
+    text-align: right;
+}
+.dashboard-badge {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #1f4bbd;
+    font-size: 0.92rem;
+}
+.dashboard-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.dashboard-tab {
+    background: #ffffff;
+    border: 1px solid #d6dce4;
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    color: #374151;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.dashboard-tab.is-active,
+.dashboard-tab:hover {
+    background: #1f54ff;
+    color: #ffffff;
+    border-color: transparent;
+}
+.dashboard-widgets-panel {
+    margin-bottom: 24px;
+}
+.dashboard-widgets-card {
+    padding: 24px;
+}
+.widget-toggle-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 12px;
+}
+.widget-toggle-list label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.widget-help {
+    margin-top: 16px;
+    color: #6b7280;
+    font-size: 0.92rem;
+}
+.dashboard-pages {
+    display: block;
+}
+.dashboard-page {
+    display: none;
+}
+.dashboard-page.is-active {
+    display: block;
+}
+.dashboard-grid {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+.dashboard-grid--top {
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+}
+.dashboard-grid--tables {
+    grid-template-columns: 2fr 1fr;
+}
+.dashboard-grid--summary {
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+}
+.dashboard-grid--stats {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e3e8ef;
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(18, 38, 63, 0.05);
+    padding: 24px;
+    min-height: 110px;
+}
+.dashboard-card h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+}
+.dashboard-card dl dt {
+    font-weight: 700;
+    color: #2f3e4f;
+}
+.dashboard-card dl dd {
+    margin: 0 0 12px 0;
+    color: #4e5d6d;
+}
+.dashboard-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.dashboard-card li {
+    margin: 10px 0;
+    color: #3a4755;
+}
+.dashboard-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+.dashboard-card th,
+.dashboard-card td {
+    border: 1px solid #eef2f7;
+    padding: 12px 14px;
+}
+.dashboard-card th {
+    background: #f8fafc;
+    color: #4a5568;
+    font-weight: 700;
+}
+.dashboard-card tr:nth-child(even) {
+    background: #fafbfc;
+}
+.dashboard-card pre {
+    background: #f8fafc;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    padding: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.92rem;
+    color: #263238;
+    min-height: 180px;
+}
+.widget {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 45px rgba(18, 38, 63, 0.08);
+}
+.widget-hidden {
+    display: none !important;
+}
+.dashboard-card.drag-over {
+    border-color: #1f54ff;
+    background: #eff6ff;
+}
+.dashboard-card.is-dragging {
+    opacity: 0.7;
+}
+.notification-error {
+    color: #b91c1c;
+}
+.notification-warning {
+    color: #b45309;
+}
+.notification-info {
+    color: #1d4ed8;
+}
+.notification-success {
+    color: #047857;
+}
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #111827;
+}
+@media (max-width: 1000px) {
+    .dashboard-header,
+    .dashboard-grid--top,
+    .dashboard-grid--tables,
+    .dashboard-grid--summary,
+    .dashboard-grid--stats {
+        grid-template-columns: 1fr;
+    }
+    .widget-toggle-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+    </head>
+<body class="ai-studio-dashboard-container">
+    <div class="dashboard-shell">
+        <header class="dashboard-header">
+            <div>
+                <h1>AI Studio Dashboard</h1>
+                <p>Vue d'ensemble complète du Studio et état du système.</p>
+            </div>
+            <div class="dashboard-header-meta">
+                <span class="dashboard-badge">Mis à jour le 2026-07-26T00:31:16+00:00</span>
+            </div>
+        </header>
+
+        <nav class="dashboard-tabs">
+            <button class="dashboard-tab is-active" data-page="overview">Overview</button>
+            <button class="dashboard-tab" data-page="system-health">System Health</button>
+            <button class="dashboard-tab" data-page="activity-monitor">Activity</button>
+            <button class="dashboard-tab" data-page="statistics">Statistics</button>
+            <button class="dashboard-tab" data-page="quick-actions">Quick Actions</button>
+            <button class="dashboard-tab" data-page="notifications">Notifications</button>
+        </nav>
+
+        <section class="dashboard-widgets-panel">
+            <div class="dashboard-card dashboard-widgets-card">
+                <h2>Widgets personnalisables</h2>
+                <p>Activez, ordonnez et personnalisez les widgets du Dashboard.</p>
+                <ul class="widget-toggle-list">
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="overview" checked />
+                                Vue d&#039;ensemble                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="system" checked />
+                                Santé du système                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="modules" checked />
+                                Modules                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="plugins" checked />
+                                Plugins                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="services" checked />
+                                Services                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="routes" checked />
+                                Routes                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="assets" checked />
+                                Assets                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="hooks" checked />
+                                Hooks                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="events" checked />
+                                Évènements                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="logs" checked />
+                                Logs                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="cache" checked />
+                                Cache                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="configuration" checked />
+                                Configuration                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="sdk" checked />
+                                SDK                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="cli" checked />
+                                CLI                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="version" checked />
+                                Version                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="activities" checked />
+                                Activité récente                            </label>
+                        </li>
+                                            <li>
+                            <label>
+                                <input type="checkbox" class="widget-toggle" data-widget="statistics" checked />
+                                Statistiques                            </label>
+                        </li>
+                                    </ul>
+                <p class="widget-help">Glissez-déposez les cartes pour réorganiser l'affichage.</p>
+            </div>
+        </section>
+
+        <div class="dashboard-pages">
+            <section class="dashboard-page is-active" data-page="overview">
+                <div class="dashboard-grid dashboard-grid--top">
+                    <article class="dashboard-card widget" data-widget="overview" draggable="true">
+                        <h2>Vue d’ensemble</h2>
+                        <dl>
+                            <dt>Modules découverts</dt><dd>11</dd>
+                            <dt>Modules activés</dt><dd>0</dd>
+                            <dt>Plugins détectés</dt><dd>1</dd>
+                            <dt>Module actif</dt><dd>dashboard</dd>
+                        </dl>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="system" draggable="true">
+                        <h2>Informations système</h2>
+                        <dl>
+                            <dt>PHP</dt><dd>8.5.7</dd>
+                            <dt>OS</dt><dd>Windows</dd>
+                            <dt>Limite mémoire</dt><dd>128M</dd>
+                            <dt>Timezone</dt><dd>UTC</dd>
+                            <dt>Stockage</dt><dd>C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\storage</dd>
+                        </dl>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="services" draggable="true">
+                        <h2>Services</h2>
+                        <ul>
+                                                            <li>module_manager : <strong>active</strong></li>
+                                                            <li>plugin_manager : <strong>active</strong></li>
+                                                            <li>event_dispatcher : <strong>active</strong></li>
+                                                            <li>router_manager : <strong>active</strong></li>
+                                                            <li>logger : <strong>active</strong></li>
+                                                            <li>cache : <strong>active</strong></li>
+                                                            <li>configuration : <strong>active</strong></li>
+                                                            <li>hook_manager : <strong>active</strong></li>
+                                                            <li>asset_manager : <strong>active</strong></li>
+                                                    </ul>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid dashboard-grid--tables">
+                    <article class="dashboard-card widget" data-widget="modules" draggable="true">
+                        <h2>Modules installés</h2>
+                        <table>
+                            <thead>
+                                <tr><th>Nom</th><th>Version</th><th>Activé</th><th>Description</th></tr>
+                            </thead>
+                            <tbody>
+                                                                    <tr>
+                                        <td>ai-chat</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>AI Chat module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>component-explorer</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>Component Explorer module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>context</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>AI Context Builder module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>dashboard</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>Studio dashboard module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>file-explorer</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>File Explorer module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>inspector</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>UI Inspector module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>plugins</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>Plugin manager module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>prompt-builder</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>Prompt Builder module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>registry</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>UI Registry module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>settings</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>Settings module (stub)</td>
+                                    </tr>
+                                                                    <tr>
+                                        <td>ux-analyzer</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                        <td>UX Analyzer module (stub)</td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="plugins" draggable="true">
+                        <h2>Plugins installés</h2>
+                        <table>
+                            <thead>
+                                <tr><th>Nom</th><th>Version</th><th>Activé</th></tr>
+                            </thead>
+                            <tbody>
+                                                                    <tr>
+                                        <td>TestPlugin</td>
+                                        <td>0.1.0</td>
+                                        <td>Non</td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-page" data-page="system-health">
+                <div class="dashboard-grid dashboard-grid--top">
+                    <article class="dashboard-card widget" data-widget="cache" draggable="true">
+                        <h2>Cache</h2>
+                        <dl>
+                            <dt>Activé</dt><dd>Oui</dd>
+                            <dt>Fichiers</dt><dd>1</dd>
+                            <dt>Taille</dt><dd>59 bytes</dd>
+                        </dl>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="configuration" draggable="true">
+                        <h2>Configuration</h2>
+                        <dl>
+                            <dt>Source</dt><dd>C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\config\config.php</dd>
+                            <dt>Clés</dt><dd>0</dd>
+                        </dl>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="routes" draggable="true">
+                        <h2>Routes</h2>
+                        <dl>
+                            <dt>Routes définies</dt><dd>1</dd>
+                        </dl>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid dashboard-grid--summary">
+                    <article class="dashboard-card widget" data-widget="hooks" draggable="true">
+                        <h2>Hooks</h2>
+                        <p>0 hooks enregistrés</p>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="sdk" draggable="true">
+                        <h2>SDK</h2>
+                        <p>Version : unknown</p>
+                        <p>PHP : </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-page" data-page="activity-monitor">
+                <div class="dashboard-grid dashboard-grid--summary">
+                    <article class="dashboard-card widget" data-widget="activities" draggable="true">
+                        <h2>Activité récente</h2>
+                        <ul>
+                                                            <li><strong>2026-07-26 00:31:16</strong> - 2026-07-25T18:10:07+00:00 [INFO] sdk-run</li>
+                                                            <li><strong>2026-07-26 00:31:16</strong> - 2026-07-25T18:09:36+00:00 [INFO] sdk-run</li>
+                                                            <li><strong>2026-07-26 00:31:16</strong> - 2026-07-25T17:44:26+00:00 [INFO] sdk-run</li>
+                                                            <li><strong>2026-07-26 00:31:16</strong> - 2026-07-25T17:39:16+00:00 [INFO] sdk-run</li>
+                                                            <li><strong>2026-07-26 00:31:16</strong> - 2026-07-25T17:38:57+00:00 [INFO] sdk-run</li>
+                                                    </ul>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="events" draggable="true">
+                        <h2>Évènements</h2>
+                        <pre>2026-07-25T18:10:07+00:00 [INFO] sdk-run
+2026-07-25T18:09:36+00:00 [INFO] sdk-run
+2026-07-25T17:44:26+00:00 [INFO] sdk-run
+2026-07-25T17:39:16+00:00 [INFO] sdk-run
+2026-07-25T17:38:57+00:00 [INFO] sdk-run</pre>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="errors" draggable="true">
+                        <h2>Erreurs récentes</h2>
+                        <pre>Aucune erreur récente.</pre>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-page" data-page="statistics">
+                <div class="dashboard-grid dashboard-grid--stats">
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Modules</h2>
+                            <p class="stat-value">11</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Plugins</h2>
+                            <p class="stat-value">1</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Services</h2>
+                            <p class="stat-value">9</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Routes</h2>
+                            <p class="stat-value">1</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Assets</h2>
+                            <p class="stat-value">2</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Events</h2>
+                            <p class="stat-value">5</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Hooks</h2>
+                            <p class="stat-value">0</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Templates</h2>
+                            <p class="stat-value">1</p>
+                        </article>
+                                            <article class="dashboard-card widget" data-widget="statistics" draggable="true">
+                            <h2>Tests</h2>
+                            <p class="stat-value">1</p>
+                        </article>
+                                    </div>
+            </section>
+
+            <section class="dashboard-page" data-page="quick-actions">
+                <div class="dashboard-grid dashboard-grid--summary">
+                    <article class="dashboard-card widget" data-widget="cli" draggable="true">
+                        <h2>Actions rapides</h2>
+                        <ul>
+                                                            <li><strong>Créer un module</strong> <code>php cli.php create:module &lt;nom&gt;</code></li>
+                                                            <li><strong>Créer un plugin</strong> <code>php cli.php create:plugin &lt;nom&gt;</code></li>
+                                                            <li><strong>Créer un service</strong> <code>php cli.php create:service &lt;Nom&gt;</code></li>
+                                                            <li><strong>Créer un contrôleur</strong> <code>php cli.php create:controller &lt;Nom&gt;</code></li>
+                                                            <li><strong>Créer une vue</strong> <code>php cli.php create:view &lt;nom&gt;</code></li>
+                                                            <li><strong>Créer une API</strong> <code>php cli.php create:api &lt;nom&gt;</code></li>
+                                                            <li><strong>Créer un test</strong> <code>php cli.php create:test &lt;Nom&gt;</code></li>
+                                                            <li><strong>Créer une route</strong> <code>php cli.php create:route &lt;nom&gt;</code></li>
+                                                    </ul>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="shortcuts" draggable="true">
+                        <h2>Raccourcis</h2>
+                        <ul>
+                                                            <li><a href="/ai-studio/dashboard">Dashboard</a></li>
+                                                            <li><a href="/ai-studio/dashboard/system-health">System Health</a></li>
+                                                            <li><a href="/ai-studio/dashboard/activity-monitor">Activity Monitor</a></li>
+                                                            <li><a href="/ai-studio/dashboard/statistics">Statistics</a></li>
+                                                            <li><a href="/ai-studio/dashboard/quick-actions">Quick Actions</a></li>
+                                                            <li><a href="/ai-studio/dashboard/recent-projects">Recent Projects</a></li>
+                                                            <li><a href="/ai-studio/dashboard/notifications">Notifications</a></li>
+                                                    </ul>
+                    </article>
+
+                    <article class="dashboard-card widget" data-widget="recent-projects" draggable="true">
+                        <h2>Projets récents</h2>
+                        <ul>
+                                                            <li><strong>AI Studio Admin</strong> - 2026-07-25 00:31:16</li>
+                                                            <li><strong>Studio Builder</strong> - 2026-07-24 00:31:16</li>
+                                                            <li><strong>Prompt Workshop</strong> - 2026-07-21 00:31:16</li>
+                                                    </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-page" data-page="notifications">
+                <div class="dashboard-grid dashboard-grid--summary">
+                    <article class="dashboard-card widget" data-widget="notifications" draggable="true">
+                        <h2>Notifications</h2>
+                        <dl>
+                            <dt>Erreurs</dt><dd>0</dd>
+                            <dt>Warnings</dt><dd>0</dd>
+                            <dt>Infos</dt><dd>5</dd>
+                            <dt>Succès</dt><dd>0</dd>
+                        </dl>
+                        <ul>
+                                                            <li class="notification-info">2026-07-25T17:38:57+00:00 [INFO] sdk-run</li>
+                                                            <li class="notification-info">2026-07-25T17:39:16+00:00 [INFO] sdk-run</li>
+                                                            <li class="notification-info">2026-07-25T17:44:26+00:00 [INFO] sdk-run</li>
+                                                            <li class="notification-info">2026-07-25T18:09:36+00:00 [INFO] sdk-run</li>
+                                                            <li class="notification-info">2026-07-25T18:10:07+00:00 [INFO] sdk-run</li>
+                                                    </ul>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </div>
+
+            <script>document.addEventListener('DOMContentLoaded', function () {
+    const storageKey = 'ai_studio_dashboard_widget_preferences';
+    const tabs = document.querySelectorAll('.dashboard-tab');
+    const pages = document.querySelectorAll('.dashboard-page');
+    const toggles = document.querySelectorAll('.widget-toggle');
+    const cards = document.querySelectorAll('.dashboard-card.widget[data-widget]');
+
+    function activatePage(pageName) {
+        pages.forEach(page => {
+            page.classList.toggle('is-active', page.dataset.page === pageName);
+        });
+        tabs.forEach(tab => {
+            tab.classList.toggle('is-active', tab.dataset.page === pageName);
+        });
+    }
+
+    function savePreferences() {
+        const preferences = {
+            visibility: {},
+            order: []
+        };
+        toggles.forEach(toggle => {
+            preferences.visibility[toggle.dataset.widget] = toggle.checked;
+        });
+        cards.forEach(card => {
+            preferences.order.push(card.dataset.widget);
+        });
+        localStorage.setItem(storageKey, JSON.stringify(preferences));
+    }
+
+    function loadPreferences() {
+        try {
+            return JSON.parse(localStorage.getItem(storageKey) || 'null');
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function applyPreferences() {
+        const preferences = loadPreferences();
+        if (!preferences) {
+            return;
+        }
+
+        if (preferences.visibility) {
+            toggles.forEach(toggle => {
+                const visible = Boolean(preferences.visibility[toggle.dataset.widget]);
+                toggle.checked = visible;
+                const card = document.querySelector('.dashboard-card.widget[data-widget="' + toggle.dataset.widget + '"]');
+                if (card) {
+                    card.classList.toggle('widget-hidden', !visible);
+                }
+            });
+        }
+
+        if (Array.isArray(preferences.order)) {
+            preferences.order.forEach(widgetId => {
+                const card = document.querySelector('.dashboard-card.widget[data-widget="' + widgetId + '"]');
+                if (card && card.parentElement) {
+                    card.parentElement.appendChild(card);
+                }
+            });
+        }
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+            activatePage(this.dataset.page);
+        });
+    });
+
+    toggles.forEach(toggle => {
+        toggle.addEventListener('change', function () {
+            const widgetId = this.dataset.widget;
+            const card = document.querySelector('.dashboard-card.widget[data-widget="' + widgetId + '"]');
+            if (card) {
+                card.classList.toggle('widget-hidden', !this.checked);
+            }
+            savePreferences();
+        });
+    });
+
+    let draggedCard = null;
+
+    cards.forEach(card => {
+        card.setAttribute('draggable', 'true');
+
+        card.addEventListener('dragstart', function (event) {
+            draggedCard = this;
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', this.dataset.widget || '');
+            this.classList.add('is-dragging');
+        });
+
+        card.addEventListener('dragend', function () {
+            this.classList.remove('is-dragging');
+            draggedCard = null;
+            savePreferences();
+        });
+
+        card.addEventListener('dragover', function (event) {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+            this.classList.add('drag-over');
+        });
+
+        card.addEventListener('dragleave', function () {
+            this.classList.remove('drag-over');
+        });
+
+        card.addEventListener('drop', function (event) {
+            event.preventDefault();
+            this.classList.remove('drag-over');
+            const sourceWidget = event.dataTransfer.getData('text/plain');
+            if (!sourceWidget || sourceWidget === this.dataset.widget) {
+                return;
+            }
+            const sourceCard = document.querySelector('.dashboard-card.widget[data-widget="' + sourceWidget + '"]');
+            if (sourceCard && sourceCard.parentElement === this.parentElement) {
+                this.parentElement.insertBefore(sourceCard, this.nextSibling);
+            }
+        });
+    });
+
+    applyPreferences();
+    activatePage('overview');
+});
+</script>
+    </body>
+</html>

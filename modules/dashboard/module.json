@@ -1,0 +1,6 @@
+{
+  "name": "dashboard",
+  "version": "0.1.0",
+  "description": "AI Studio Dashboard module providing system overview and quick insights.",
+  "dependencies": []
+}

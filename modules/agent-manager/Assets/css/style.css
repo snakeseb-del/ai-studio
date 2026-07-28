@@ -1,0 +1,222 @@
+.agent-manager-container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #111;
+}
+
+.agent-manager-header h1 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+}
+
+.agent-manager-header p {
+    margin: 0 0 24px;
+    color: #555;
+}
+
+.agent-manager-panel {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.agent-create-form label {
+    display: block;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.agent-create-form input,
+.agent-create-form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.agent-create-form button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.agent-create-form button:hover {
+    background: #0056d6;
+}
+
+.agent-create-form .secondary {
+    background: #6c757d;
+}
+
+.agent-create-form .secondary:hover {
+    background: #5a6268;
+}
+
+.agent-card-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+.agent-card-actions button {
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #333;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.agent-card-actions button:hover {
+    background: #f3f4f6;
+}
+
+.agent-card-actions .delete-agent {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+.agent-card-actions .delete-agent:hover {
+    background: #f8d7da;
+}
+
+.agent-form-actions {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.hidden {
+    display: none;
+}
+
+.agent-list {
+    display: grid;
+    gap: 12px;
+}
+
+.agent-card {
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+    padding: 16px;
+    background: #fafafa;
+}
+
+.agent-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.agent-card-header strong {
+    font-size: 1rem;
+}
+
+.agent-status {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.agent-status.idle { background: #e9f5ff; color: #0d6efd; }
+.agent-status.running { background: #e6ffed; color: #198754; }
+.agent-status.paused { background: #fff4e5; color: #d97706; }
+.agent-status.error { background: #ffe8e8; color: #d63333; }
+
+.agent-card-meta {
+    margin-top: 8px;
+    color: #666;
+    font-size: .9rem;
+}
+
+.feedback {
+    min-height: 24px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.feedback.info { color: #0d6efd; }
+.feedback.success { color: #198754; }
+.feedback.error { color: #d63333; }
+
+.loading,
+.empty {
+    padding: 16px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    color: #666;
+}
+
+/* Modal & history styling */
+#agent-history-modal {
+    display: none;
+}
+
+#agent-history-modal .modal-content {
+    box-shadow: 0 10px 30px rgba(2,6,23,0.2);
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: transform 220ms ease, opacity 220ms ease;
+}
+
+#agent-history-modal[style*="display: block"] .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.modal-close {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    border: none;
+    background: #f3f4f6;
+    color: #111;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 34px;
+    text-align: center;
+}
+.modal-close:hover { background:#e9ecef; }
+.modal-close:focus { outline: 2px solid #0d6efd; }
+
+.history-list { list-style: none; padding: 0; margin: 8px 0 0 0; }
+.history-list .history-item { padding: 10px; border-bottom: 1px dashed #e6e6e6; }
+.history-list .history-item .history-meta { color: #666; font-size: .85rem; margin-bottom:6px; }
+.history-list .history-item .history-task { font-weight:600; margin-bottom:4px; }
+.history-list .history-item .history-result { color:#333; }
+.history-empty { color:#777; padding:8px; }
+
+/* Button disabled/active states */
+.agent-card-actions button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 720px) {
+    .agent-manager-container { padding: 12px; }
+    .modal-content { margin: 8% 12px; }
+}

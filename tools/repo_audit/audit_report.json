@@ -1,0 +1,173 @@
+{
+    "matches": [
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\install.php",
+            "type": "exit",
+            "snippet": "exit(1);\r\n    }\r\n}\r\n\r\n$modulesFile = $storage . DI"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Repository.php",
+            "type": "DEBUG",
+            "snippet": "DEBUG']);\r\n    }\r\n\r\n    public function getRecentE"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Tests\\run.php",
+            "type": "exit",
+            "snippet": "exit(1);\r\n}\r\n\r\necho \"Dashboard module tests passed"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\FileExplorer\\Tests\\run.php",
+            "type": "exit",
+            "snippet": "exit(1);\r\n}\r\n\r\necho \"File Explorer module tests pa"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\inspector\\Tests\\run.php",
+            "type": "exit",
+            "snippet": "exit(1);\r\n}\r\necho \"Inspector module tests passed.\""
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\services\\Logger.php",
+            "type": "DEBUG",
+            "snippet": "debug(string $msg): void { $this->write('debug', $"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\services\\Logger.php",
+            "type": "DEBUG",
+            "snippet": "debug', $msg); }\r\n    public function warning(stri"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tests\\run_sdk_tests.php",
+            "type": "exit",
+            "snippet": "exit(1);\r\n}\r\n\r\n\/\/ EventDispatcher\r\ntry {\r\n    $ed "
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tests\\run_sdk_tests.php",
+            "type": "exit",
+            "snippet": "exit($fails > 0 ? 2 : 0);\r\n"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\repo_audit\\audit_and_fix.php",
+            "type": "TODO",
+            "snippet": "TODO' => '\/\\\\bTODO\\\\b\/i',\r\n    'FIXME' => '\/\\\\bFIX"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\repo_audit\\audit_and_fix.php",
+            "type": "FIXME",
+            "snippet": "FIXME' => '\/\\\\bFIXME\\\\b\/i',\r\n    'DEBUG' => '\/\\\\bD"
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\repo_audit\\audit_and_fix.php",
+            "type": "DEBUG",
+            "snippet": "DEBUG' => '\/\\\\bDEBUG\\\\b\/i',\r\n    'console.log' => "
+        },
+        {
+            "file": "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\uninstall.php",
+            "type": "exit",
+            "snippet": "exit(0);\r\n}\r\n\r\n$files = glob($storage . DIRECTORY_"
+        }
+    ],
+    "namespace_issues": [],
+    "lint_errors": [],
+    "duplicates": {
+        "1f69c146a0843a07f545e4088d07cd669173a9a0": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\agent-manager\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\ai-chat\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\api-explorer\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\backup-manager\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Calendar\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\component-explorer\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\context\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\CRM\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\documentation\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Forum\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\logs\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\marketplace\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\memory-manager\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\model-manager\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\monitoring\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\notification-center\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\plugin-manager\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\plugins\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\prompt-builder\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\registry\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\scheduler\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\settings\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Shop\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TempGenTest_admin\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TempGenTest_api\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TempGenTest_example\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TempGenTest_force\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TempGenTest_frontend\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TempGenTest_full\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TempGenTest_tests\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\terminal\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\TestModule\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\ux-analyzer\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\workflow-builder\\Permissions.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Permissions.php"
+        ],
+        "134817eb5cee64f78460d649b71b7622da4d145f": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Config.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Config.php"
+        ],
+        "91c39adbaa47d951b5b7834e46b22ef368e03b99": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Controller.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Controller.php"
+        ],
+        "5af5b9da1635122df6320b86f1aa689475322d95": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Events.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Events.php"
+        ],
+        "1e2cd649e5972ef73cb9b432fbf8c803f5e77fbe": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Helpers.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Helpers.php"
+        ],
+        "995accd58f0d91fc9e2c7698e81447b00d793674": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Hooks.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Hooks.php"
+        ],
+        "da68c1ed7de359ada7a4ac73848ea7cb524012a4": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Module.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Module.php"
+        ],
+        "59603ab4ba0c23e9483071e86ccc3f0f6c753f1c": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Repository.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Repository.php"
+        ],
+        "fce4ccd3e2e9edefdcf63807256c2511cca6b9ab": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Service.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Service.php"
+        ],
+        "a4205a8661e5a09fa8c36be461ed685b11761c78": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Views\\create.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Views\\create.php"
+        ],
+        "26a6c3b95753c33dc4db8be735341da8bdc056c1": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Views\\edit.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Views\\edit.php"
+        ],
+        "f5ad480172d100720a7f71ec7c55a8055ae14c6a": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Views\\example_widget.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Views\\example_widget.php"
+        ],
+        "32b5760c4932e8ec3b4629b98ea806ce3370831c": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Views\\index.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Views\\index.php"
+        ],
+        "ba596f16c80e9ad125a5bb7ae95b2f0c7d87a563": [
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\Blog\\Views\\show.php",
+            "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tools\\modules\\Blog\\Views\\show.php"
+        ]
+    },
+    "auto_fixed_files": [
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\install.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Repository.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\FileExplorer\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\inspector\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\services\\Logger.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tests\\run_sdk_tests.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\uninstall.php"
+    ]
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Studio Inspector</title>
+      <style>:root{--inspector-bg:#0b1220;--inspector-accent:#1f54ff;--inspector-panel:#ffffff}
+.inspector-shell{position:fixed;right:12px;bottom:12px;z-index:2147483000;font-family:Inter,Arial,Helvetica,sans-serif}
+.inspector-toggle{background:var(--inspector-accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+.inspector-panel{width:420px;height:600px;background:var(--inspector-panel);box-shadow:0 10px 30px rgba(2,6,23,0.25);border-radius:12px;overflow:hidden;display:none;}
+.inspector-panel[aria-hidden="false"]{display:block}
+.inspector-header{padding:12px 16px;background:#f6f7fb;font-weight:700}
+.inspector-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid #eef2f7}
+.inspector-tabs button{background:#fff;border:1px solid #e7ecf6;padding:6px 8px;border-radius:6px;cursor:pointer}
+.inspector-tabs button.is-active{background:var(--inspector-accent);color:#fff;border-color:transparent}
+.inspector-content{padding:12px;height:480px;overflow:auto}
+.panel{display:none}
+.panel.is-active{display:block}
+.inspector-overlay{position:fixed;z-index:2147482999;pointer-events:none;box-sizing:border-box;border:2px solid var(--inspector-accent);background:rgba(31,84,255,0.05)}
+.inspector-tooltip{position:fixed;z-index:2147482999;padding:6px 8px;border-radius:6px;background:#111;color:#fff;font-size:12px}
+</style>
+  </head>
+<body>
+  <div id="inspector-root" class="inspector-shell" data-version="0.1.0">
+    <button id="inspector-toggle" class="inspector-toggle">Inspector</button>
+    <div id="inspector-panel" class="inspector-panel" aria-hidden="true">
+      <header class="inspector-header">AI Studio Inspector <span class="inspector-version">0.1.0</span></header>
+      <div class="inspector-tabs">
+        <button data-tab="info" class="is-active">Informations</button>
+        <button data-tab="html">HTML</button>
+        <button data-tab="css">CSS</button>
+        <button data-tab="computed">Styles calculés</button>
+        <button data-tab="attrs">Attributs</button>
+        <button data-tab="events">Évènements</button>
+        <button data-tab="parents">Parents</button>
+        <button data-tab="children">Enfants</button>
+        <button data-tab="access">Accessibilité</button>
+        <button data-tab="responsive">Responsive</button>
+        <button data-tab="ai">IA</button>
+      </div>
+      <div class="inspector-content">
+        <div data-panel="info" class="panel is-active">Sélectionnez un élément pour voir ses informations.</div>
+        <div data-panel="html" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="css" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="computed" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="attrs" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="events" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="parents" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="children" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="access" class="panel">Aucun élément sélectionné.</div>
+        <div data-panel="responsive" class="panel">Responsive tools coming.</div>
+        <div data-panel="ai" class="panel">IA output placeholder.</div>
+      </div>
+    </div>
+  </div>
+
+      <script>// Inspector main: toggling, tabs, panel orchestration
+(function(){
+  function qs(sel, ctx=document) { return ctx.querySelector(sel); }
+  function qsa(sel, ctx=document) { return Array.from((ctx||document).querySelectorAll(sel)); }
+
+  // Create a global stub API immediately so callers can use it before DOM ready
+  if (!window.AIStudioInspector) {
+    window.AIStudioInspector = {
+      _queue: [],
+      _isEnabled: false,
+      enable: function(){ this._queue.push(['enable', Array.from(arguments)]); },
+      disable: function(){ this._queue.push(['disable', Array.from(arguments)]); },
+      collectForAI: function(){ return null; },
+      getSelected: function(){ return null; },
+      get isEnabled(){ return !!this._isEnabled; }
+    };
+  }
+
+  function initInspector(){
+    const root = qs('#inspector-root');
+    if (!root) return false;
+
+    const toggle = qs('#inspector-toggle', root);
+    const panel = qs('#inspector-panel', root);
+    const tabs = qsa('.inspector-tabs button', root);
+    const panels = qsa('.panel', root);
+
+    function setPanel(name){
+      panels.forEach(p=>p.classList.toggle('is-active', p.dataset.panel===name));
+      tabs.forEach(t=>t.classList.toggle('is-active', t.dataset.tab===name));
+    }
+
+    tabs.forEach(t=>t.addEventListener('click', ()=> setPanel(t.dataset.tab)));
+    // internal state
+    let overlay = null, tooltip = null, selectedEl = null;
+    let selecting = false;
+
+    function createOverlay(){
+      if (!overlay) {
+        overlay = document.createElement('div'); overlay.className='inspector-overlay';
+        document.body.appendChild(overlay);
+      }
+      if (!tooltip) {
+        tooltip = document.createElement('div'); tooltip.className='inspector-tooltip';
+        document.body.appendChild(tooltip);
+      }
+    }
+
+    function removeOverlay(){
+      if (overlay && overlay.parentElement) overlay.parentElement.removeChild(overlay);
+      overlay = null;
+      if (tooltip && tooltip.parentElement) tooltip.parentElement.removeChild(tooltip);
+      tooltip = null;
+    }
+
+    function updateOverlayFor(el){
+      if(!el || !overlay) return;
+      const r = el.getBoundingClientRect();
+      overlay.style.left = (r.left + window.scrollX) + 'px';
+      overlay.style.top = (r.top + window.scrollY) + 'px';
+      overlay.style.width = Math.max(2, r.width) + 'px';
+      overlay.style.height = Math.max(2, r.height) + 'px';
+      tooltip.textContent = el.tagName.toLowerCase() + (el.id? ('#'+el.id):'') + (el.className? (' .'+el.className.split(' ').join('.')):'') + ' — ' + Math.round(r.width) + '×' + Math.round(r.height);
+      tooltip.style.left = (r.left + window.scrollX) + 'px';
+      tooltip.style.top = (r.top + window.scrollY - 26) + 'px';
+    }
+
+    function onHover(e){ if(!overlay) createOverlay(); updateOverlayFor(e.target); }
+    function onClick(e){ try{ e.preventDefault(); e.stopPropagation(); }catch(_){ } selectedEl = e.target; renderSelection(selectedEl); }
+
+    function initSelection(){
+      if (selecting) return;
+      document.addEventListener('mouseover', onHover, true);
+      document.addEventListener('click', onClick, true);
+      createOverlay();
+      selecting = true;
+    }
+
+    function teardownSelection(){
+      if (!selecting && !overlay && !tooltip) return;
+      document.removeEventListener('mouseover', onHover, true);
+      document.removeEventListener('click', onClick, true);
+      try { document.removeEventListener('mouseover', onHover, true); } catch(_){}
+      try { document.removeEventListener('click', onClick, true); } catch(_){}
+      selectedEl = null;
+      selecting = false;
+      removeOverlay();
+    }
+
+    function renderSelection(el){
+      if(!el) return;
+      const info = qs('[data-panel="info"]', root);
+      const htmlPanel = qs('[data-panel="html"]', root);
+      const cssPanel = qs('[data-panel="css"]', root);
+      const computedPanel = qs('[data-panel="computed"]', root);
+      const attrsPanel = qs('[data-panel="attrs"]', root);
+      const eventsPanel = qs('[data-panel="events"]', root);
+      const parentsPanel = qs('[data-panel="parents"]', root);
+      const childrenPanel = qs('[data-panel="children"]', root);
+
+      info.innerHTML = '<strong>'+el.tagName.toLowerCase()+'</strong> ' + (el.id?('#'+el.id):'') + ' <em>'+ (el.className || '') +'</em>';
+      htmlPanel.textContent = el.outerHTML;
+      cssPanel.textContent = el.getAttribute('style') || '';
+      const cs = window.getComputedStyle(el);
+      let comp = {};
+      ['width','height','margin','padding','zIndex','position','top','left','display'].forEach(k=> comp[k]=cs.getPropertyValue(k));
+      computedPanel.textContent = JSON.stringify(comp, null, 2);
+      let attrs = {};
+      for(let a of el.attributes){ attrs[a.name]=a.value; }
+      attrsPanel.textContent = JSON.stringify(attrs, null, 2);
+      let evs = {};
+      for(let a of el.attributes){ if(a.name.startsWith('on')) evs[a.name]=a.value; }
+      eventsPanel.textContent = JSON.stringify(evs, null, 2);
+      let p = el.parentElement; let chain = [];
+      while(p){ chain.push(p.tagName.toLowerCase() + (p.id?('#'+p.id):'')); p=p.parentElement; }
+      parentsPanel.textContent = chain.join(' > ');
+      childrenPanel.textContent = Array.from(el.children).map(c=>c.tagName.toLowerCase()+(c.id?('#'+c.id):'')).join(', ');
+
+      setPanel('info');
+      updateOverlayFor(el);
+    }
+
+    // build the real API and replace the stub
+    (function exposeAPI(){
+      let isEnabled = false;
+      const api = {
+        enable: function(){ if (isEnabled) return; panel.setAttribute('aria-hidden','false'); initSelection(); isEnabled = true; },
+        disable: function(){ if (!isEnabled) return; panel.setAttribute('aria-hidden','true'); teardownSelection(); isEnabled = false; },
+        getSelected: function(){ return selectedEl; },
+        collectForAI: function(){
+          if(!selectedEl) return null;
+          const el = selectedEl;
+          const rect = el.getBoundingClientRect();
+          const computed = window.getComputedStyle(el);
+          const styles = {};
+          ['width','height','margin','padding','z-index','position','top','left','display','background-color','color','font-size'].forEach(k=>{
+            try{ styles[k] = computed.getPropertyValue(k); }catch(e){ styles[k]=null; }
+          });
+          const attrs = Array.from(el.attributes).reduce((acc,a)=>{acc[a.name]=a.value;return acc;},{});
+          return {
+            tag: el.tagName.toLowerCase(),
+            id: el.id || null,
+            classes: el.className ? el.className.split(/\s+/).filter(Boolean) : [],
+            text: el.textContent ? el.textContent.trim() : '',
+            attributes: attrs,
+            styles: styles,
+            dimensions: { width: Math.round(rect.width), height: Math.round(rect.height) },
+            position: { top: Math.round(rect.top + window.scrollY), left: Math.round(rect.left + window.scrollX) }
+          };
+        },
+        get isEnabled(){ return isEnabled; }
+      };
+
+      // replay queued calls from stub
+      try{
+        const stub = window.AIStudioInspector || { _queue: [] };
+        if (Array.isArray(stub._queue)){
+          stub._queue.forEach(item=>{
+            const name = item[0];
+            const args = item[1] || [];
+            if (typeof api[name] === 'function') api[name].apply(api, args);
+          });
+        }
+      }catch(e){ /* defensive */ }
+
+      // replace global API with real one
+      window.AIStudioInspector = api;
+    })();
+
+    // wire the toggle button to keep UI in sync
+    toggle.addEventListener('click', ()=>{
+      const hidden = panel.getAttribute('aria-hidden')==='true';
+      if (hidden) window.AIStudioInspector.enable(); else window.AIStudioInspector.disable();
+    });
+
+    return true;
+  }
+
+  if (!initInspector()){ document.addEventListener('DOMContentLoaded', function(){ initInspector(); }, {once:true}); }
+
+})();
+</script>
+  </body>
+</html>

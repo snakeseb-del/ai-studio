@@ -1,0 +1,146 @@
+{
+    "Blog": {
+        "version": "0.1.0",
+        "path": "modules/Blog"
+    },
+    "Shop": {
+        "version": "0.1.0",
+        "path": "modules/Shop"
+    },
+    "Forum": {
+        "version": "0.1.0",
+        "path": "modules/Forum"
+    },
+    "CRM": {
+        "version": "0.1.0",
+        "path": "modules/CRM"
+    },
+    "Calendar": {
+        "version": "0.1.0",
+        "path": "modules/Calendar"
+    },
+    "TempGenTest_force": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_force"
+    },
+    "TempGenTest_api": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_api"
+    },
+    "TempGenTest_admin": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_admin"
+    },
+    "TempGenTest_frontend": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_frontend"
+    },
+    "TempGenTest_tests": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_tests"
+    },
+    "TempGenTest_example": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_example"
+    },
+    "TempGenTest_empty": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_empty"
+    },
+    "TempGenTest_full": {
+        "version": "0.1.0",
+        "path": "modules/TempGenTest_full"
+    },
+    "TestModule": {
+        "version": "0.1.0",
+        "path": "modules/TestModule"
+    },
+    "ai-chat": {
+        "version": "0.1.0",
+        "path": "modules/ai-chat"
+    },
+    "prompt-builder": {
+        "version": "0.1.0",
+        "path": "modules/prompt-builder"
+    },
+    "settings": {
+        "version": "0.1.0",
+        "path": "modules/settings"
+    },
+    "plugins": {
+        "version": "0.1.0",
+        "path": "modules/plugins"
+    },
+    "component-explorer": {
+        "version": "0.1.0",
+        "path": "modules/component-explorer"
+    },
+    "context": {
+        "version": "0.1.0",
+        "path": "modules/context"
+    },
+    "ux-analyzer": {
+        "version": "0.1.0",
+        "path": "modules/ux-analyzer"
+    },
+    "registry": {
+        "version": "0.1.0",
+        "path": "modules/registry"
+    },
+    "terminal": {
+        "version": "0.1.0",
+        "path": "modules/terminal"
+    },
+    "workflow-builder": {
+        "version": "0.1.0",
+        "path": "modules/workflow-builder"
+    },
+    "agent-manager": {
+        "version": "0.1.0",
+        "path": "modules/agent-manager"
+    },
+    "memory-manager": {
+        "version": "0.1.0",
+        "path": "modules/memory-manager"
+    },
+    "model-manager": {
+        "version": "0.1.0",
+        "path": "modules/model-manager"
+    },
+    "plugin-manager": {
+        "version": "0.1.0",
+        "path": "modules/plugin-manager"
+    },
+    "marketplace": {
+        "version": "0.1.0",
+        "path": "modules/marketplace"
+    },
+    "documentation": {
+        "version": "0.1.0",
+        "path": "modules/documentation"
+    },
+    "monitoring": {
+        "version": "0.1.0",
+        "path": "modules/monitoring"
+    },
+    "scheduler": {
+        "version": "0.1.0",
+        "path": "modules/scheduler"
+    },
+    "backup-manager": {
+        "version": "0.1.0",
+        "path": "modules/backup-manager"
+    },
+    "notification-center": {
+        "version": "0.1.0",
+        "path": "modules/notification-center"
+    },
+    "logs": {
+        "version": "0.1.0",
+        "path": "modules/logs"
+    },
+    "api-explorer": {
+        "version": "0.1.0",
+        "path": "modules/api-explorer"
+    }
+}

@@ -1,0 +1,89 @@
+.file-explorer-shell {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f6f8fa;
+  color: #111;
+}
+.file-explorer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.file-explorer-header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+.breadcrumb {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.breadcrumb a {
+  color: #0366d6;
+  text-decoration: none;
+}
+.breadcrumb span {
+  color: #6a737d;
+}
+.file-explorer-main {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 20px;
+}
+.file-explorer-panel {
+  background: #ffffff;
+  border: 1px solid #d1d5da;
+  border-radius: 8px;
+  padding: 16px;
+}
+.file-explorer-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.file-explorer-toolbar button {
+  padding: 8px 12px;
+  border: 1px solid #d1d5da;
+  background: #fafbfc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.file-explorer-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.file-explorer-list th,
+.file-explorer-list td {
+  padding: 10px;
+  border-bottom: 1px solid #e1e4e8;
+}
+.file-explorer-list tr.directory td:first-child {
+  font-weight: 700;
+}
+.file-explorer-list button {
+  margin-right: 6px;
+  padding: 4px 8px;
+  border: 1px solid #d1d5da;
+  border-radius: 5px;
+  background: #fafbfc;
+  cursor: pointer;
+}
+.file-explorer-preview {
+  background: #ffffff;
+  border: 1px solid #d1d5da;
+  border-radius: 8px;
+  padding: 16px;
+}
+.preview-header {
+  margin-bottom: 12px;
+}
+.preview-content {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 600px;
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  padding: 12px;
+}

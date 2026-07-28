@@ -1,0 +1,217 @@
+.ai-studio-dashboard-container {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    margin: 0;
+    color: #222;
+    background: #f3f5f8;
+}
+.dashboard-shell {
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 18px 32px;
+}
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+.dashboard-header p {
+    margin: 6px 0 0;
+    color: #5a6772;
+}
+.dashboard-header-meta {
+    text-align: right;
+}
+.dashboard-badge {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #1f4bbd;
+    font-size: 0.92rem;
+}
+.dashboard-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.dashboard-tab {
+    background: #ffffff;
+    border: 1px solid #d6dce4;
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    color: #374151;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.dashboard-tab.is-active,
+.dashboard-tab:hover {
+    background: #1f54ff;
+    color: #ffffff;
+    border-color: transparent;
+}
+.dashboard-widgets-panel {
+    margin-bottom: 24px;
+}
+.dashboard-widgets-card {
+    padding: 24px;
+}
+.widget-toggle-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 12px;
+}
+.widget-toggle-list label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.widget-help {
+    margin-top: 16px;
+    color: #6b7280;
+    font-size: 0.92rem;
+}
+.dashboard-pages {
+    display: block;
+}
+.dashboard-page {
+    display: none;
+}
+.dashboard-page.is-active {
+    display: block;
+}
+.dashboard-grid {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+.dashboard-grid--top {
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+}
+.dashboard-grid--tables {
+    grid-template-columns: 2fr 1fr;
+}
+.dashboard-grid--summary {
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+}
+.dashboard-grid--stats {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e3e8ef;
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(18, 38, 63, 0.05);
+    padding: 24px;
+    min-height: 110px;
+}
+.dashboard-card h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+}
+.dashboard-card dl dt {
+    font-weight: 700;
+    color: #2f3e4f;
+}
+.dashboard-card dl dd {
+    margin: 0 0 12px 0;
+    color: #4e5d6d;
+}
+.dashboard-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.dashboard-card li {
+    margin: 10px 0;
+    color: #3a4755;
+}
+.dashboard-card table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+.dashboard-card th,
+.dashboard-card td {
+    border: 1px solid #eef2f7;
+    padding: 12px 14px;
+}
+.dashboard-card th {
+    background: #f8fafc;
+    color: #4a5568;
+    font-weight: 700;
+}
+.dashboard-card tr:nth-child(even) {
+    background: #fafbfc;
+}
+.dashboard-card pre {
+    background: #f8fafc;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    padding: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.92rem;
+    color: #263238;
+    min-height: 180px;
+}
+.widget {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 45px rgba(18, 38, 63, 0.08);
+}
+.widget-hidden {
+    display: none !important;
+}
+.dashboard-card.drag-over {
+    border-color: #1f54ff;
+    background: #eff6ff;
+}
+.dashboard-card.is-dragging {
+    opacity: 0.7;
+}
+.notification-error {
+    color: #b91c1c;
+}
+.notification-warning {
+    color: #b45309;
+}
+.notification-info {
+    color: #1d4ed8;
+}
+.notification-success {
+    color: #047857;
+}
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    color: #111827;
+}
+@media (max-width: 1000px) {
+    .dashboard-header,
+    .dashboard-grid--top,
+    .dashboard-grid--tables,
+    .dashboard-grid--summary,
+    .dashboard-grid--stats {
+        grid-template-columns: 1fr;
+    }
+    .widget-toggle-list {
+        grid-template-columns: 1fr;
+    }
+}

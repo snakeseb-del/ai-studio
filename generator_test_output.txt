@@ -1,0 +1,596 @@
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_force" --force --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php",
+        "Controller.php",
+        "Service.php",
+        "Repository.php",
+        "Routes.php",
+        "Config.php",
+        "Events.php",
+        "Hooks.php",
+        "Permissions.php",
+        "Helpers.php",
+        "README.md",
+        "Views\/index.php",
+        "Views\/create.php",
+        "Views\/edit.php",
+        "Views\/show.php"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_force",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": [],
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": true
+    }
+}
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_api" --api --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php",
+        "Controller.php",
+        "Service.php",
+        "Repository.php",
+        "Routes.php",
+        "Config.php",
+        "Events.php",
+        "Hooks.php",
+        "Permissions.php",
+        "Helpers.php",
+        "README.md",
+        "Views\/index.php",
+        "Views\/create.php",
+        "Views\/edit.php",
+        "Views\/show.php",
+        "Api.php"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_api",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": [],
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": true
+    }
+}
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_admin" --admin --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php",
+        "Controller.php",
+        "Service.php",
+        "Repository.php",
+        "Routes.php",
+        "Config.php",
+        "Events.php",
+        "Hooks.php",
+        "Permissions.php",
+        "Helpers.php",
+        "README.md",
+        "Views\/index.php",
+        "Views\/create.php",
+        "Views\/edit.php",
+        "Views\/show.php",
+        "Views\/admin.php",
+        "Assets\/css\/style.css",
+        "Assets\/js\/app.js",
+        "assets.json"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_admin",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": {
+            "css": [
+                "assets\/css\/style.css"
+            ],
+            "js": [
+                "assets\/js\/app.js"
+            ]
+        },
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": true
+    }
+}
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_frontend" --frontend --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php",
+        "Controller.php",
+        "Service.php",
+        "Repository.php",
+        "Routes.php",
+        "Config.php",
+        "Events.php",
+        "Hooks.php",
+        "Permissions.php",
+        "Helpers.php",
+        "README.md",
+        "Views\/index.php",
+        "Views\/create.php",
+        "Views\/edit.php",
+        "Views\/show.php",
+        "Assets\/css\/style.css",
+        "Assets\/js\/app.js",
+        "assets.json"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_frontend",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": {
+            "css": [
+                "assets\/css\/style.css"
+            ],
+            "js": [
+                "assets\/js\/app.js"
+            ]
+        },
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": true
+    }
+}
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_tests" --tests --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php",
+        "Controller.php",
+        "Service.php",
+        "Repository.php",
+        "Routes.php",
+        "Config.php",
+        "Events.php",
+        "Hooks.php",
+        "Permissions.php",
+        "Helpers.php",
+        "README.md",
+        "Views\/index.php",
+        "Views\/create.php",
+        "Views\/edit.php",
+        "Views\/show.php",
+        "Tests\/run.php",
+        "Tests\/unit.php",
+        "Tests\/integration.php"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_tests",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": [],
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": true
+    }
+}
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_example" --example --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php",
+        "Controller.php",
+        "Service.php",
+        "Repository.php",
+        "Routes.php",
+        "Config.php",
+        "Events.php",
+        "Hooks.php",
+        "Permissions.php",
+        "Helpers.php",
+        "README.md",
+        "Views\/index.php",
+        "Views\/create.php",
+        "Views\/edit.php",
+        "Views\/show.php",
+        "Views\/example_widget.php"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_example",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": [],
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": true
+    }
+}
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_empty" --empty --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_empty",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": [],
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": false
+    }
+}
+Running: php "C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\tools\module_generator/run_generator.php" "TempGenTest_full" --full --force
+{
+    "ok": true,
+    "missing_files": [],
+    "unexpected_present_files": [],
+    "present_files": [
+        "module.json",
+        "Module.php",
+        "Controller.php",
+        "Service.php",
+        "Repository.php",
+        "Routes.php",
+        "Config.php",
+        "Events.php",
+        "Hooks.php",
+        "Permissions.php",
+        "Helpers.php",
+        "README.md",
+        "Views\/index.php",
+        "Views\/create.php",
+        "Views\/edit.php",
+        "Views\/show.php",
+        "Api.php",
+        "Views\/admin.php",
+        "Assets\/css\/style.css",
+        "Assets\/js\/app.js",
+        "assets.json",
+        "Tests\/run.php",
+        "Tests\/unit.php",
+        "Tests\/integration.php",
+        "Views\/example_widget.php"
+    ],
+    "lint_errors": [],
+    "check_module": {
+        "module": "TempGenTest_full",
+        "class_exists": true,
+        "registered_called": true,
+        "assets": {
+            "css": [
+                "assets\/css\/style.css"
+            ],
+            "js": [
+                "assets\/js\/app.js"
+            ]
+        },
+        "routes_count": 28,
+        "hooks": [],
+        "has_events_file": true
+    }
+}
+
+=== SUMMARY ===
+{
+    "--force": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php",
+            "Controller.php",
+            "Service.php",
+            "Repository.php",
+            "Routes.php",
+            "Config.php",
+            "Events.php",
+            "Hooks.php",
+            "Permissions.php",
+            "Helpers.php",
+            "README.md",
+            "Views\/index.php",
+            "Views\/create.php",
+            "Views\/edit.php",
+            "Views\/show.php"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_force",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": [],
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": true
+        }
+    },
+    "--api": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php",
+            "Controller.php",
+            "Service.php",
+            "Repository.php",
+            "Routes.php",
+            "Config.php",
+            "Events.php",
+            "Hooks.php",
+            "Permissions.php",
+            "Helpers.php",
+            "README.md",
+            "Views\/index.php",
+            "Views\/create.php",
+            "Views\/edit.php",
+            "Views\/show.php",
+            "Api.php"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_api",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": [],
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": true
+        }
+    },
+    "--admin": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php",
+            "Controller.php",
+            "Service.php",
+            "Repository.php",
+            "Routes.php",
+            "Config.php",
+            "Events.php",
+            "Hooks.php",
+            "Permissions.php",
+            "Helpers.php",
+            "README.md",
+            "Views\/index.php",
+            "Views\/create.php",
+            "Views\/edit.php",
+            "Views\/show.php",
+            "Views\/admin.php",
+            "Assets\/css\/style.css",
+            "Assets\/js\/app.js",
+            "assets.json"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_admin",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": {
+                "css": [
+                    "assets\/css\/style.css"
+                ],
+                "js": [
+                    "assets\/js\/app.js"
+                ]
+            },
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": true
+        }
+    },
+    "--frontend": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php",
+            "Controller.php",
+            "Service.php",
+            "Repository.php",
+            "Routes.php",
+            "Config.php",
+            "Events.php",
+            "Hooks.php",
+            "Permissions.php",
+            "Helpers.php",
+            "README.md",
+            "Views\/index.php",
+            "Views\/create.php",
+            "Views\/edit.php",
+            "Views\/show.php",
+            "Assets\/css\/style.css",
+            "Assets\/js\/app.js",
+            "assets.json"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_frontend",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": {
+                "css": [
+                    "assets\/css\/style.css"
+                ],
+                "js": [
+                    "assets\/js\/app.js"
+                ]
+            },
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": true
+        }
+    },
+    "--tests": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php",
+            "Controller.php",
+            "Service.php",
+            "Repository.php",
+            "Routes.php",
+            "Config.php",
+            "Events.php",
+            "Hooks.php",
+            "Permissions.php",
+            "Helpers.php",
+            "README.md",
+            "Views\/index.php",
+            "Views\/create.php",
+            "Views\/edit.php",
+            "Views\/show.php",
+            "Tests\/run.php",
+            "Tests\/unit.php",
+            "Tests\/integration.php"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_tests",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": [],
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": true
+        }
+    },
+    "--example": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php",
+            "Controller.php",
+            "Service.php",
+            "Repository.php",
+            "Routes.php",
+            "Config.php",
+            "Events.php",
+            "Hooks.php",
+            "Permissions.php",
+            "Helpers.php",
+            "README.md",
+            "Views\/index.php",
+            "Views\/create.php",
+            "Views\/edit.php",
+            "Views\/show.php",
+            "Views\/example_widget.php"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_example",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": [],
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": true
+        }
+    },
+    "--empty": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_empty",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": [],
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": false
+        }
+    },
+    "--full": {
+        "ok": true,
+        "missing_files": [],
+        "unexpected_present_files": [],
+        "present_files": [
+            "module.json",
+            "Module.php",
+            "Controller.php",
+            "Service.php",
+            "Repository.php",
+            "Routes.php",
+            "Config.php",
+            "Events.php",
+            "Hooks.php",
+            "Permissions.php",
+            "Helpers.php",
+            "README.md",
+            "Views\/index.php",
+            "Views\/create.php",
+            "Views\/edit.php",
+            "Views\/show.php",
+            "Api.php",
+            "Views\/admin.php",
+            "Assets\/css\/style.css",
+            "Assets\/js\/app.js",
+            "assets.json",
+            "Tests\/run.php",
+            "Tests\/unit.php",
+            "Tests\/integration.php",
+            "Views\/example_widget.php"
+        ],
+        "lint_errors": [],
+        "check_module": {
+            "module": "TempGenTest_full",
+            "class_exists": true,
+            "registered_called": true,
+            "assets": {
+                "css": [
+                    "assets\/css\/style.css"
+                ],
+                "js": [
+                    "assets\/js\/app.js"
+                ]
+            },
+            "routes_count": 28,
+            "hooks": [],
+            "has_events_file": true
+        }
+    }
+}

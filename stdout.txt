@@ -1,0 +1,3 @@
+
+Parse error: Unclosed '{' on line 11 does not match ')' in C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\install.php on line 13
+Errors parsing C:\Users\snake\ZCodeProject\projet_3\ai-development-studio\install.php

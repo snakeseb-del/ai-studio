@@ -1,0 +1,8 @@
+{
+  "name": "file-explorer",
+  "version": "0.1.0",
+  "description": "File Explorer module with file tree, preview, upload, rename, delete, copy and move support.",
+  "author": "AI Studio",
+  "license": "MIT",
+  "dependencies": []
+}

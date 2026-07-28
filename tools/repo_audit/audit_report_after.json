@@ -1,0 +1,22 @@
+{
+    "lint_before": [],
+    "lint_after": {
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\install.php": "\nParse error: Unclosed '{' on line 11 does not match ')' in C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\install.php on line 13\nErrors parsing C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\install.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Tests\\run.php": "\nParse error: Unclosed '{' on line 82 does not match ')' in C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Tests\\run.php on line 87\nErrors parsing C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\FileExplorer\\Tests\\run.php": "\nParse error: Unclosed '{' on line 42 does not match ')' in C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\FileExplorer\\Tests\\run.php on line 47\nErrors parsing C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\FileExplorer\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\inspector\\Tests\\run.php": "\nParse error: Unclosed '{' on line 33 does not match ')' in C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\inspector\\Tests\\run.php on line 36\nErrors parsing C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\inspector\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\services\\Logger.php": "\nParse error: syntax error, unexpected token \"(\" in C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\services\\Logger.php on line 20\nErrors parsing C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\services\\Logger.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tests\\run_sdk_tests.php": "\nParse error: Unclosed '{' on line 8 does not match ')' in C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tests\\run_sdk_tests.php on line 10\nErrors parsing C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tests\\run_sdk_tests.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\uninstall.php": "\nParse error: Unclosed '{' on line 9 does not match ')' in C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\uninstall.php on line 11\nErrors parsing C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\uninstall.php"
+    },
+    "fixed": [
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\install.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Repository.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\dashboard\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\FileExplorer\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\modules\\inspector\\Tests\\run.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\services\\Logger.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\tests\\run_sdk_tests.php",
+        "C:\\Users\\snake\\ZCodeProject\\projet_3\\ai-development-studio\\uninstall.php"
+    ]
+}

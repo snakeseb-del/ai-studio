@@ -1,0 +1,12 @@
+{
+  "name": "ai-studio/ai-development-studio",
+  "description": "AI Development Studio - standalone PHP module",
+  "type": "library",
+  "autoload": {
+    "psr-4": {
+      "AIStudio\\": "services/"
+    }
+  },
+  "license": "MIT",
+  "require": {}
+}
